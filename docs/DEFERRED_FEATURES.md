@@ -4,7 +4,7 @@ Features removed or hidden from the signed-in merchant path until they are
 backed by real aggregator APIs (or an explicit product decision to ship a
 placeholder). Reinstate by reversing the notes below and wiring the data.
 
-Last updated: 2026-11-29 (Overview + Transactions core pass).
+Last updated: 2026-11-29 (Overview + Transactions + park Developers / Linked accounts).
 
 ## Overview
 
@@ -21,7 +21,7 @@ Last updated: 2026-11-29 (Overview + Transactions core pass).
 | **Fake “Webhook failing · erp.acme.co”** Needs-you row | Hardcoded demo incident | Real webhook consecutive-failure signal → queue item |
 | **Developers nav red “1” badge** | Demo `replayed` flag | Real failing endpoint count from webhook health |
 
-**Kept (wired):** Gross volume and Net volume from `realTx` (loaded orders), converted to home-currency equivalent via static FX table. Refine FX source later.
+**Kept (wired):** Gross volume and Net volume from `realTx` (loaded orders), converted to home-currency equivalent via static `XUSD` table. Orders whose currency is missing from that table are **excluded** from both totals (caption notes the count). Heading is “Loaded orders”, not a calendar window. Refine FX source / server aggregates later.
 
 ## Transactions
 
@@ -33,6 +33,21 @@ Last updated: 2026-11-29 (Overview + Transactions core pass).
 
 **Kept:** List/export from `GET` orders via `mapOrderToTx`; Fees column/summary show `—` when `fee_charged` absent.
 
+## Navigation parked (merchant-first slice)
+
+Immediate merchants need **payment links** + **payouts**. Partner Orders API does
+not require a connected external wallet for payouts. Until API/ops surfaces are
+ready for self-serve:
+
+| Item | Why deferred | Reinstate when |
+|------|----------------|----------------|
+| **Developers** (API keys, webhooks, events, logs) | Not needed for link-first merchants | Self-serve API merchants / partner integrations |
+| **Linked accounts** (Connect) | Roadmap sub-accounts | Platform / franchise product |
+| **Billing** (Subscriptions) | Already “Soon” | Recurring billing ships |
+| Get started: Create API key / Register webhook | Points at parked Developers | Same as Developers |
+
+Deep links to `keys` / `devtools` / `connect` / `reference` / `billing` redirect to Overview.
+
 ## Wallets (next pass)
 
 | Item | Plan |
@@ -40,8 +55,8 @@ Last updated: 2026-11-29 (Overview + Transactions core pass).
 | Multi-chain USDC (Base / Polygon labels) | Defer — ship **one** USDC wallet; do not name the chain in UI |
 | Stellar under the hood + CCTP deposits | Keep BE path; UI copy stays “USDC wallet” |
 | Fiat balance card when partner-account rail missing | Already zero/hidden when signed in |
+| “Connect your wallet” for payouts | Not required for Partner Orders payouts — prefer bank/momo destination |
 
 ## Process
 
-When cutting more pages (Payment links, Developers, Settings, …), append a
-section here in the same table form before merging.
+When cutting more pages, append a section here in the same table form before merging.
