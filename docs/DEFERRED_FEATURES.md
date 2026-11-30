@@ -56,7 +56,17 @@ Deep links to `keys` / `devtools` / `connect` / `reference` / `billing` redirect
 | Multi-chain balance cards / Top up | Deferred — settlement is collect destination, not a custodial balance UI |
 | Fiat balance cards | Coming soon |
 | “Connect your wallet” / WalletConnect | Phase-2 |
-| Partner Orders OffRamp payout facade | Follow-up after settlement + links smoke |
+| **Partner discovery + OffRamp quote/accept** | Wired on console via JWT facade `/users/me/partner/*` (agg #1425 on `dev`). Payment-link method chips + withdraw mobile/bank quote→accept. |
+
+## Cherry-pick to main (aggregator)
+
+After sandbox smoke, promote these onto **main** (already merged to `dev` unless noted):
+
+| Item | Branch / PR | On main? |
+|------|-------------|----------|
+| Settlement profile + order visibility | #1423 | Yes (merged) |
+| JWT partner facade (`/users/me/partner/*`) | #1425 → `dev`; branch `feat/merchant-partner-facade-main` | **Still need PR/merge to main** |
+| Console FE (settlement + partner UX) | merchant-console #49 | Merge console `main` separately |
 
 ## Process
 
