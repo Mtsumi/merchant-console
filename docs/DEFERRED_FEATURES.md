@@ -4,7 +4,7 @@ Features removed or hidden from the signed-in merchant path until they are
 backed by real aggregator APIs (or an explicit product decision to ship a
 placeholder). Reinstate by reversing the notes below and wiring the data.
 
-Last updated: 2026-11-29 (Overview + Transactions + park Developers / Linked accounts).
+Last updated: 2026-11-30 (Settings park + Catalog/Subscriptions + Acme wipe).
 
 ## Overview
 
@@ -44,9 +44,28 @@ ready for self-serve:
 | **Developers** (API keys, webhooks, events, logs) | Not needed for link-first merchants | Self-serve API merchants / partner integrations |
 | **Linked accounts** (Connect) | Roadmap sub-accounts | Platform / franchise product |
 | **Billing** (Subscriptions) | Already “Soon” | Recurring billing ships |
+| **Catalog** (products / prices) | Not needed for custom payment links | Product catalog + invoice line items ship |
+| **Invoices** | Parked with Catalog | Invoice create/list APIs |
+| **Refer and earn** | Partner program UI | Real referral ledger + payout terms |
 | Get started: Create API key / Register webhook | Points at parked Developers | Same as Developers |
 
-Deep links to `keys` / `devtools` / `connect` / `reference` / `billing` redirect to Overview.
+Deep links to `keys` / `devtools` / `connect` / `reference` / `billing` / `catalog` redirect to Overview.
+
+## Settings parked
+
+Signed-in Settings keeps only tabs that matter for live collect. Parked tabs stay
+in this doc until each has a real feed or save API.
+
+| Tab | Why deferred | Reinstate when |
+|------|----------------|----------------|
+| **Team and roles** | Acme roster / invite matrix; no team API | Invite + role APIs |
+| **Security** | Fake device sessions / login history | Session list + revoke from auth service |
+| **Fee schedule** | Read-only commercial terms were illustrative | Per-merchant fee schedule from ops/billing |
+| **Data and exports** | Toast emailed `achieng@acme.co`; no export job | Async export + email to signed-in user |
+| **Compliance** | Placeholder docs / findings UI | Gate A package surface already on KYB; rest when compliance inbox exists |
+| **Activity log** | Demo audit rows | Real audit log endpoint |
+
+**Kept:** Identity, Branding, Money, Payment methods, Notifications.
 
 ## Wallets
 
