@@ -48,14 +48,15 @@ ready for self-serve:
 
 Deep links to `keys` / `devtools` / `connect` / `reference` / `billing` redirect to Overview.
 
-## Wallets (next pass)
+## Wallets
 
 | Item | Plan |
 |------|------|
-| Multi-chain USDC (Base / Polygon labels) | Defer — ship **one** USDC wallet; do not name the chain in UI |
-| Stellar under the hood + CCTP deposits | Keep BE path; UI copy stays “USDC wallet” |
-| Fiat balance card when partner-account rail missing | Already zero/hidden when signed in |
-| “Connect your wallet” for payouts | Not required for Partner Orders payouts — prefer bank/momo destination |
+| **Settlement address + network** | Wired: `GET/PUT /users/me/settlement-profile` (existing `wallets` + `users.wallet_address`, no migration). Merchant picks network. |
+| Multi-chain balance cards / Top up | Deferred — settlement is collect destination, not a custodial balance UI |
+| Fiat balance cards | Coming soon |
+| “Connect your wallet” / WalletConnect | Phase-2 |
+| Partner Orders OffRamp payout facade | Follow-up after settlement + links smoke |
 
 ## Process
 
