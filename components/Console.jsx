@@ -6,6 +6,7 @@ import React from "react";
 import Logic from "../lib/logic";
 import Markup from "./markup";
 import BusinessProfileSetup from "./BusinessProfileSetup";
+import SettlementModal from "./SettlementModal";
 
 // The design's data-props defaults (from the .dc.html <script data-props>):
 const PROPS = {
@@ -30,7 +31,29 @@ class ConsoleView extends Logic {
         onCreate={(profile) => this.epCreateBusinessProfile(profile)}
       />;
     }
-    return <Markup v={this.renderVals()} />;
+    const s = this.state;
+    const settleOpen = s.modal === "settle";
+    const draft = s.settleDraft || {};
+    const sw = s.realStablecoinWallet || {};
+    const nets = (sw.allowed_networks && sw.allowed_networks.length)
+      ? sw.allowed_networks
+      : ["base", "polygon", "stellar", "arbitrum", "scroll", "evm"];
+    return (
+      <>
+        <Markup v={this.renderVals()} />
+        <SettlementModal
+          open={settleOpen}
+          editing={!!s.settleEditing}
+          address={draft.wallet_address != null ? draft.wallet_address : (sw.address || sw.wallet_address || "")}
+          network={draft.network || sw.network || "base"}
+          networks={nets}
+          busy={!!s.settleBusy}
+          error={s.settleError || ""}
+          onClose={() => this.setState({ modal: null, settleEditing: false, settleBusy: false, settleError: "" })}
+          onSave={(payload) => this.epSaveSettlement(payload)}
+        />
+      </>
+    );
   }
 }
 
