@@ -7,6 +7,8 @@ import Logic from "../lib/logic";
 import Markup from "./markup";
 import BusinessProfileSetup from "./BusinessProfileSetup";
 import SettlementModal from "./SettlementModal";
+import TurnstileWidget from "./TurnstileWidget";
+import { isTurnstileConfigured } from "../lib/turnstile";
 
 // The design's data-props defaults (from the .dc.html <script data-props>):
 const PROPS = {
@@ -38,9 +40,24 @@ class ConsoleView extends Logic {
     const nets = (sw.allowed_networks && sw.allowed_networks.length)
       ? sw.allowed_networks
       : ["base", "polygon", "stellar", "arbitrum", "scroll", "evm"];
+    const v = this.renderVals();
+    const showTurnstile = s.screen === "auth"
+      && s.authPhase === "form"
+      && (s.authMode === "login" || s.authStep === 1)
+      && isTurnstileConfigured();
+    if (showTurnstile) {
+      v.authTurnstileSlot = (
+        <TurnstileWidget
+          key={s.authTurnstileKey || 0}
+          onToken={(token) => this.setState({ authTurnstileToken: token, authError: "" })}
+        />
+      );
+    } else {
+      v.authTurnstileSlot = null;
+    }
     return (
       <>
-        <Markup v={this.renderVals()} />
+        <Markup v={v} />
         <SettlementModal
           open={settleOpen}
           editing={!!s.settleEditing}

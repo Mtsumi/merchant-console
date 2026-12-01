@@ -3,6 +3,10 @@
  * attaches X-FE-Client-Secret from server-only env. Browser never sees the secret.
  */
 import { NextRequest, NextResponse } from "next/server";
+import {
+  getClientIpFromHeaders,
+  withClientIpHeaders,
+} from "../../../../../lib/turnstile";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -52,6 +56,9 @@ async function proxy(req: NextRequest, parts: string[]) {
 
   const auth = req.headers.get("authorization");
   if (auth) headers.Authorization = auth;
+
+  const clientIp = getClientIpFromHeaders(req.headers);
+  Object.assign(headers, withClientIpHeaders({}, clientIp));
 
   const url = `${upstreamBase()}/auth/${sub}`;
   const init: RequestInit = {
