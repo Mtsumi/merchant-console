@@ -402,5 +402,6 @@ Two bugs fixed while wiring it:
 ## Security notes (frontend)
 
 - Tokens live in `localStorage` (`ep_access_token` / `ep_refresh_token`); sign-out clears them. No secrets are baked into the bundle — only `NEXT_PUBLIC_API_BASE`.
+- Auth issuance (login/register/refresh/verify/password reset) goes through same-origin `app/api/bff/auth/*`, which attaches server-only `FE_CLIENT_SECRET` as `X-FE-Client-Secret`. Never set `NEXT_PUBLIC_FE_CLIENT_SECRET`.
 - All writes go through the authenticated client; 401s trigger one refresh attempt then surface as errors.
 - API-key secrets and webhook signing secrets are displayed once, from the server response, and never persisted client-side.
