@@ -22,10 +22,10 @@ const ALLOWED = new Set([
 ]);
 
 function upstreamBase(): string {
+  /* Must match the browser client's BASE (NEXT_PUBLIC_API_BASE only). A separate
+     API_BASE override would mint tokens against a different authority than /auth/me. */
   const raw =
-    process.env.API_BASE ||
-    process.env.NEXT_PUBLIC_API_BASE ||
-    "http://localhost:8000/api/v1";
+    process.env.NEXT_PUBLIC_API_BASE || "http://localhost:8000/api/v1";
   return String(raw).replace(/\/$/, "");
 }
 
