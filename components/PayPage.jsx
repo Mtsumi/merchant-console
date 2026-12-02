@@ -205,6 +205,7 @@ export default function PayPage({ business, link }) {
   const [countryOpen, setCountryOpen] = React.useState(false);
   const [wallet, setWallet] = React.useState("");
   const [localPhone, setLocalPhone] = React.useState("");
+  const [payerName, setPayerName] = React.useState("");
   const [netChain, setNetChain] = React.useState("");
   const [paying, setPaying] = React.useState(false);
   const [payError, setPayError] = React.useState("");
@@ -491,11 +492,13 @@ export default function PayPage({ business, link }) {
   }, [session && session.public_id, liveStatus]);
 
   const startPay = async (payload) => {
+    const name = String(payerName || "").trim();
+    if (!name) { setPayError("Enter your name so the merchant can see who paid."); return null; }
     setPayError(""); setPaying(true);
     try {
       const res = await fetch(
         BASE + "/public/merchants/" + encodeURIComponent(business) + "/l/" + encodeURIComponent(link) + "/pay",
-        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) },
+        { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.assign({ payer_name: name }, payload)) },
       );
       const body = await res.json().catch(() => null);
       if (!res.ok) { setPayError((body && body.message) || "The payment could not be started."); return null; }
@@ -507,6 +510,7 @@ export default function PayPage({ business, link }) {
   };
 
   const payMobile = () => {
+    if (!String(payerName || "").trim()) { setPayError("Enter your name so the merchant can see who paid."); return; }
     const msisdn = composeMsisdn(country, localPhone);
     if (!msisdn) { setPayError("Enter the mobile number to charge."); return; }
     if (isNative || country === "KE") {
@@ -527,6 +531,20 @@ export default function PayPage({ business, link }) {
   };
 
   const reset = () => { setSession(null); setLiveStatus(""); setPayError(""); setFlow("methods"); };
+
+  const customerNameField = (
+    <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+      <span style={{ fontSize: 11.5, fontWeight: 600, color: C.muted }}>Your name</span>
+      <input
+        type="text"
+        autoComplete="name"
+        placeholder="Jane Doe"
+        value={payerName}
+        onChange={(e) => { setPayerName(e.target.value); setPayError(""); }}
+        style={{ padding: "12px 12px", border: "1px solid " + C.line, borderRadius: 10, outline: "none", background: "#fbfcfe", fontFamily: "inherit", fontSize: 14.5, color: C.ink }}
+      />
+    </label>
+  );
 
   /* The held rate has to expire — a bridge fee quoted ten minutes ago is not
      a price. Rather than silently going stale (or stranding the payer at
@@ -917,6 +935,7 @@ export default function PayPage({ business, link }) {
                     )}
                   </div>
 
+                  {customerNameField}
                   <label style={{ display: "flex", flexDirection: "column", gap: 6 }}>
                     <span style={{ fontSize: 11.5, fontWeight: 600, color: C.muted }}>Mobile number</span>
                     <span style={{ display: "flex", alignItems: "stretch", border: "1px solid " + C.line, borderRadius: 10, overflow: "hidden", background: "#fbfcfe" }}>
@@ -1007,6 +1026,7 @@ export default function PayPage({ business, link }) {
                       })}
                     </div>
                   ) : null}
+                  {customerNameField}
                   <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: 7 }}>
                     <Check>One-time account number for this payment</Check>
                     <Check>Use the reference so we can match it</Check>
@@ -1157,6 +1177,7 @@ export default function PayPage({ business, link }) {
                           Stellar settles directly — no bridge fee. You will need to attach a memo.
                         </p>
                       ) : null}
+                      {customerNameField}
                       {payError ? (
                         <p style={{ margin: 0, padding: "10px 12px", borderRadius: 9, background: C.badBg, color: C.bad, fontSize: 12, fontWeight: 600 }}>{payError}</p>
                       ) : null}
